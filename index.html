@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了氣炸鍋：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --paper:#EDF0F1; --ink:#07161C; --acc:#0C6B68; --acc2:#2FD9C4;
+    --dim:#4E6167; --panel:#F7F9F9; --stamp:#B23A2E;
+    --line:rgba(7,22,28,.16); --line2:rgba(7,22,28,.34);
+  }
+  html,body{ background:var(--paper); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+
+  .reveal .slides section.pg{
+    flex-direction:column;
+    height:900px !important; box-sizing:border-box;
+    padding:50px 100px 38px; text-align:left; background:var(--paper);
+    overflow:hidden;
+  }
+  .reveal .slides section.pg.present{ display:flex !important; }
+
+  .hd{ display:flex; justify-content:space-between; align-items:baseline;
+       border-bottom:2px solid var(--ink); padding-bottom:12px; flex:0 0 auto; }
+  .tag{ font-size:32px; letter-spacing:.12em; color:var(--acc); font-weight:700; }
+  .tag::before{ content:""; display:inline-block; width:40px; height:2px;
+                background:var(--acc2); vertical-align:middle; margin-right:16px; }
+  .pno{ font-size:30px; color:var(--dim); letter-spacing:.08em; }
+
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; border-top:2px solid var(--ink); padding-top:10px; display:flex;
+       justify-content:space-between; font-size:28px; color:var(--dim); }
+
+  .lbl{ font-size:32px; font-weight:700; color:var(--acc); letter-spacing:.05em; margin:0; }
+  .lbl::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:50%;
+                background:var(--acc2); margin-right:12px; vertical-align:middle; }
+
+  .who{ font-size:44px; line-height:1.4; color:var(--dim); margin:0; font-weight:500; }
+  .hero{ font-size:96px; line-height:1.05; font-weight:800; letter-spacing:-.03em; margin:0; }
+  .mark{ color:var(--acc); }
+  .why{ font-size:38px; line-height:1.5; margin:0; }
+  .hl{ color:var(--ink); font-weight:700; border-bottom:3px solid var(--acc2); }
+
+  .p1grid{ display:grid; grid-template-columns:480px 1fr; gap:64px; align-items:center; width:100%; }
+  .shot{ border:2px solid var(--ink); border-radius:6px; background:#fff; padding:10px; }
+  .shot img{ width:100%; display:block; border-radius:3px; }
+  .cap{ font-size:28px; color:var(--dim); margin:12px 0 0; }
+
+  .quote{ font-size:64px; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .quote.sm{ font-size:46px; line-height:1.5; font-weight:600; }
+  .divider{ height:2px; background:var(--line2); margin:44px 0; }
+
+  .strike-flag{ display:block; height:0; overflow:hidden; }
+  .main:has(.strike-flag.visible) .orig{
+    text-decoration:line-through; text-decoration-thickness:4px;
+    text-decoration-color:var(--ink); color:var(--dim);
+  }
+
+  .p3grid{ display:grid; grid-template-columns:700px 1fr; gap:52px; align-items:center; width:100%; }
+  .photo{ position:relative; border:2px solid var(--ink); border-radius:6px; background:#fff; padding:10px; }
+  .photo img{ width:100%; display:block; border-radius:3px; }
+  .photo .pic{ aspect-ratio:1112 / 640; border-radius:3px;
+               background:#fff center/contain no-repeat; }
+  .stamp{
+    position:absolute; right:6%; top:7%; transform:rotate(-8deg);
+    border:4px solid var(--stamp); color:var(--stamp); background:rgba(237,240,241,.94);
+    font-size:40px; font-weight:900; letter-spacing:.12em; padding:0 14px 4px;
+    border-radius:4px; white-space:nowrap;
+  }
+  .overturn{ font-size:34px; line-height:1.5; margin:0; font-weight:700; }
+  .overturn .no{ color:var(--acc); }
+
+  .p4grid{ display:grid; grid-template-columns:640px 1fr; gap:52px; align-items:start; width:100%; }
+  .quote.big{ font-size:54px; }
+  .p4bot{ margin-top:22px; border-top:2px solid var(--ink); padding-top:18px; font-size:34px; line-height:1.5; font-weight:700; margin-bottom:0; }
+
+  .dayrow{ display:flex; gap:16px; align-items:center; margin-top:26px; }
+  .dayrow img{ width:176px; border:2px solid var(--ink); border-radius:4px; background:#fff; padding:4px; flex:0 0 auto; }
+  .dayrow p{ font-size:28px; line-height:1.45; color:var(--dim); margin:0; }
+
+  .p5main{ position:relative; }
+  .q{ position:absolute; width:430px; font-size:30px; line-height:1.5; font-weight:600;
+      transition:transform .7s cubic-bezier(.6,.05,.2,1), opacity .5s ease; }
+  .q p{ margin:10px 0 0; }
+  .q .rnd{ font-size:26px; font-weight:700; color:var(--acc); letter-spacing:.04em; }
+  .q1{ left:0; top:0; }
+  .q2{ right:0; top:0; text-align:right; }
+  .q3{ left:0; bottom:0; }
+  .p5main:has(.insight.visible) .q{ opacity:0; visibility:hidden; transition:transform .6s cubic-bezier(.6,.05,.2,1), opacity .3s ease, visibility 0s .3s; }
+  .p5main:has(.insight.visible) .q1{ transform:translate(150px, 90px) scale(.75); }
+  .p5main:has(.insight.visible) .q2{ transform:translate(-150px, 90px) scale(.75); }
+  .p5main:has(.insight.visible) .q3{ transform:translate(150px, -90px) scale(.75); }
+
+  .core{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+         width:1060px; text-align:center; opacity:0; visibility:hidden;
+         transition:opacity .45s ease .4s, visibility 0s .4s; }
+  .p5main:has(.insight.visible) .core{ opacity:1; visibility:visible; }
+  .insight{ font-size:40px; line-height:1.55; font-weight:700; margin:16px 0 0; letter-spacing:-.01em; width:1000px; margin-left:auto; margin-right:auto; }
+  .insight .hl2{ border-bottom:4px solid var(--acc2); }
+  .how{ font-size:34px; line-height:1.55; margin:34px 0 0; padding-top:26px;
+         border-top:2px solid var(--line2); font-weight:600; color:var(--acc); }
+
+  .p6list{ display:flex; flex-direction:column; width:100%; }
+  .role{ display:grid; grid-template-columns:320px 1fr; gap:36px; padding:22px 0;
+         border-top:2px solid var(--line2); align-items:start; }
+  .role:first-child{ border-top:2px solid var(--ink); }
+  .rname{ font-size:50px; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin:0; }
+  .rname span{ display:block; font-size:28px; font-weight:700; color:var(--acc);
+               letter-spacing:.03em; margin-top:8px; }
+  .rsay{ font-size:32px; line-height:1.5; font-weight:700; margin:0; }
+  .rev{ font-size:28px; line-height:1.5; color:var(--dim); margin:10px 0 0; }
+  .rev b{ color:var(--acc); margin-right:10px; font-weight:700; }
+
+  .t7{ font-size:60px; font-weight:800; letter-spacing:-.03em; margin:0 0 26px; }
+  .t7 .mark{ color:var(--acc); }
+  .board{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .panel{ border:2px solid var(--line2); border-radius:6px; background:var(--panel);
+          padding:16px 16px; min-height:140px; display:flex; flex-direction:column; gap:8px; }
+  .panel .pn{ font-size:28px; font-weight:800; color:var(--dim); letter-spacing:.06em; }
+  .panel .pl{ font-size:28px; line-height:1.45; font-weight:700; margin:0; }
+  .panel .ps{ font-size:28px; line-height:1.45; color:var(--dim); margin:0; }
+  .panel.mod{ border-color:var(--acc); border-width:3px; background:#fff; }
+  .panel.mod .pn{ color:var(--acc); }
+  .panel.mod .pl{ color:var(--acc); }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:26px;
+        border-top:2px solid var(--ink); padding-top:22px; }
+  .k{ font-size:28px; font-weight:700; color:var(--acc); margin:0; letter-spacing:.04em; }
+  .v{ font-size:32px; line-height:1.5; margin:8px 0 0; font-weight:600; }
+  .next{ margin-top:22px; border-top:2px solid var(--line2); padding-top:18px; }
+  .next .v{ font-size:36px; font-weight:800; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p1grid">
+        <div class="fragment" data-fragment-index="0">
+          <div class="shot"><img src="圖/第1頁-氣炸鍋.png" alt="我家的氣炸鍋"></div>
+          <p class="cap">我家的氣炸鍋</p>
+        </div>
+
+        <div>
+          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+
+          <div class="fragment" data-fragment-index="2" style="margin-top:38px;">
+            <h1 class="hero">我選了<span class="mark">氣炸鍋</span></h1>
+            <p class="why" style="margin-top:26px;">哥哥買、我和姐姐炸——<br>每次都要<span class="hl">看袋子後面的說明書</span>，<br>自己調多久、幾度。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出氣炸鍋的照片，再出身分，最後出選它的理由。
+      理由出處：材料/我的主管報告：讓AI住進氣炸鍋.txt「二、為什麼是它」——
+      「我家是不一定有人去買食物才會用，哥哥買、我和姐姐炸，現在都是看袋子後面的說明書操作。」
+      上台時補一句：不是任何家電都能套這句話，是我家真的這樣用。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm" style="margin-top:14px;"><span class="orig">自己調多久、幾度很麻煩，<br>只要把食物放進去就好。</span></p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:14px;">「他的氣炸鍋溫度很不穩，<br>每次都還要自己顧著看」。</p>
+      </div>
+
+      <span class="fragment strike-flag" data-fragment-index="2" aria-hidden="true"></span>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出「我原本以為」，再出小安的原話，第三下把「我原本以為」劃掉。
+      原話出處：材料/I3840 W9 研究員手冊（第三輪）.txt 第 8 步四欄對照表「小安說的」那一欄——
+      「他的氣炸鍋溫度很不穩，每次都還要自己顧著看」、「一邊顧著、一邊拿筷子去翻它，一直盯它」。
+      「我以為的」那一欄：「覺得看袋子後說明書自己調整時間和溫度很麻煩，希望能只需要把食物放進去」。
+      被推翻了：材料/設計開發報告.pdf 第七章「我原本以為的麻煩是看說明書調時間溫度，走完這一趟發現安真正煩的是溫度不穩、怕起火。」
+      上台可以補一句她沒說出口的擔心：「怕它哪天突然起火或燒壞」。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">03　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p3grid">
+        <div class="fragment" data-fragment-index="0">
+          <div class="photo">
+            <div class="pic" role="img" aria-label="第二輪帶去的四格分鏡" style="background-image:url('圖/第3頁-四格分鏡.png')"></div>
+            <div class="stamp fragment" data-fragment-index="2">推翻</div>
+          </div>
+          <p class="cap">第二輪帶去的四格分鏡，他當場畫的圈、叉、問號</p>
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <p class="lbl">同學說</p>
+            <p class="quote sm" style="margin-top:14px; font-size:44px;">「如果中途還是要手動翻面，<br>半夜還是得在旁邊等」。</p>
+          </div>
+
+          <p class="overturn fragment" data-fragment-index="2" style="margin-top:34px; border-top:2px solid var(--ink); padding-top:24px;">
+            被推翻的<span class="no">第 2 格</span>：<br>
+            我以為「只需要把食物放進去就好」。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問、給他用　一位同學</span><span>W8</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出四格分鏡，再出同學那句話，最後在分鏡上蓋「推翻」。
+      原話出處：材料/I3840 W8 研究員手冊（第二輪）.txt
+      第 4 步問題二「他的疑問」：「還是要手動翻面」（如果中途還要自己翻面，就沒有完全自動）、「很籠統」。
+      第 4 步問題一，他看分鏡的第一句：「感覺……你寫的……有點不對？很籠統」。
+      第 7 步問題一：有效的是第 1、3 格，沒效的是第 2、4 格，下一版要改第 2 格與第 4 格。
+      被推翻的那個想法出處：材料/我的主管報告：讓AI住進氣炸鍋.txt「只需要把食物放進去就好」。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p4grid">
+        <div class="fragment" data-fragment-index="0">
+          <div class="photo">
+            <img src="圖/第4頁-改過的四格分鏡.png" alt="第三輪改過的四格分鏡">
+          </div>
+          <p class="cap">第三輪改過的四格分鏡，他當場畫的圈、叉</p>
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <p class="lbl">我替氣炸鍋裡的 AI 說</p>
+            <p class="quote sm" style="margin-top:12px; font-size:38px;">「我看到你站在前面猶豫，<br>好像在苦惱要設定幾度和烤多久。」</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="2" style="margin-top:30px;">
+            <p class="lbl">她的第一句</p>
+            <p class="quote big" style="margin-top:12px;">「我會加油的。」</p>
+          </div>
+
+          <div class="dayrow fragment" data-fragment-index="3">
+            <img src="圖/第4頁-他畫的一天.png" alt="她在氣炸鍋前面畫的一天">
+            <p>她在氣炸鍋前面畫的一天：<br>9:00 當早餐吃、15:00 炸一點，<br>晚上「不會用到」。</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="p4bot fragment" data-fragment-index="4">
+        差最多的一列：我以為她要全自動；<br>她要的是自己決定，真正怕的是<span class="hl">被燙到手</span>。
+      </p>
+    </div>
+
+    <div class="ft"><span>給他用　替 AI 開口</span><span>W9</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出改過的四格分鏡，再出我替 AI 說的話，再出她的第一句，再出她畫的一天，最後出差最多的一列。
+      原話出處：材料/I3840 W9 研究員手冊（第三輪）.txt
+      第 4 步問題一：我替 AI 說「我看到你站在前面猶豫，好像在苦惱要設定幾度和烤多久。」她看完三句後統一回覆「我會加油的。」
+      第 4 步問題二：演完之後她的第一句話：「我會加油的。」
+      第 4 步問題五：第 1 格畫圈「喜歡，因為我喜歡自由發揮」，第 4 格打叉「不喜歡，我喜歡吃焦焦的」。
+      第 3 步：「一個月前，不小心燙到手。」「手痛。」
+      第 8 步四欄對照表差最多的是第一列（設定溫度與時間的態度）。
+      動畫：四格分鏡是斜著拍的，用遮罩一格一格蓋會壓到旁邊的字，所以改成文字依序出，上台時用手指著那一格。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main p5main">
+      <div class="q q1 fragment" data-fragment-index="0">
+        <span class="rnd">第一輪　AI 扮的小安</span>
+        <p>「他的氣炸鍋溫度很不穩，<br>每次都還要自己顧著看」。</p>
+      </div>
+
+      <div class="q q2 fragment" data-fragment-index="1">
+        <span class="rnd">第二輪　一位同學</span>
+        <p>「半夜腦袋很累<br>還要看字調溫度很麻煩」。</p>
+      </div>
+
+      <div class="q q3 fragment" data-fragment-index="2">
+        <span class="rnd">第三輪　氣炸鍋前面的她</span>
+        <p>「不用碰燙燙的機器。」</p>
+      </div>
+
+      <div class="core">
+        <div class="fragment insight" data-fragment-index="3">
+          <p class="lbl">洞見</p>
+          <p style="margin:18px 0 0;">她其實是想要在「不用頻繁觸碰高溫機器燙到手」<br>的前提下，<span class="hl2">依然能自己決定食物要烤得多焦</span>，<br>因為她喜歡 AI 主動幫忙思考，<br>但不想被全自動剝奪自由發揮與調整口感的樂趣。</p>
+        </div>
+
+        <p class="how fragment" data-fragment-index="4">
+          我們可以怎麼讓氣炸鍋幫她減少接觸高溫機身的燙傷風險，<br>同時保留她自由調整「焦度口感」的主導權？
+        </p>
+      </div>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法　三輪收成一句</span><span>W9 第 6 步</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：三輪各一句原話從三個角落出現，再出洞見，三句往中間收掉，最後出「我們可以怎麼」。
+      洞見出處：材料/I3840 W9 研究員手冊（第三輪）.txt 第 6 步問題一，被原話挑戰後改寫的那一句。
+      問句出處：同一份第 6 步問題二，挑「範圍剛好」的那一個。
+      三句原話出處：
+      第一輪「他的氣炸鍋溫度很不穩，每次都還要自己顧著看。」同一份第 8 步四欄對照表「小安說的」欄。
+      第二輪「半夜腦袋很累還要看字調溫度很麻煩。」材料/I3840 W8 研究員手冊（第二輪）.txt 第 3 步。
+      第三輪「不用碰燙燙的機器。」W9 手冊第 5 步「變方便的是」。
+      上台可以補一句：三輪都在講不想碰到機器、不想顧火，但真正把我推翻的是她還想自己決定焦度。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p6list">
+        <div class="role fragment" data-fragment-index="0">
+          <p class="rname">夢想家<span>看見那個需求</span></p>
+          <div>
+            <p class="rsay">我會從一個人害怕的經驗裡，問出她真正在意的安全感與口感偏好。</p>
+            <p class="rev"><b>證據</b>第三輪第 3、4 步——她說「一個月前，不小心燙到手」，看第 4 格時說「不喜歡，我喜歡吃焦焦的」。</p>
+          </div>
+        </div>
+
+        <div class="role fragment" data-fragment-index="1">
+          <p class="rname">設計師<span>決定用什麼互動回應它</span></p>
+          <div>
+            <p class="rsay">我會針對使用者不想查說明書的麻煩，<br>決定 AI 該怎麼自動判斷並處理猜錯的情況。</p>
+            <p class="rev"><b>證據</b>第一輪設計開發報告第四段——我讓它「看到食物的類型，自己判斷時長和溫度」，猜錯時「停止運作」。</p>
+          </div>
+        </div>
+
+        <div class="role fragment" data-fragment-index="2">
+          <p class="rname">工匠<span>把想法做成真的東西</span></p>
+          <div>
+            <p class="rsay">我能把腦中的 AI 氣炸鍋互動流程畫成四格分鏡，<br>實際拿給同學看並收集反應。</p>
+            <p class="rev"><b>證據</b>第二輪第 4 步——四格分鏡拿給同學看，他圈了「確實麻煩」，對「還是要手動翻面」打問號。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三輪各給一個證據</span><span>W9 三輪回頭看</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：夢想家、設計師、工匠，一個一個出場。
+      三句「我會」和三個證據都出自材料/I3840 W9 研究員手冊（第三輪）.txt 最後一頁「三輪回頭看」。
+      三個證據分別來自第三輪、第一輪、第二輪，三輪都回頭看到了。
+      上台可以補一句：夢想家的證據在第三輪，設計師在第一輪，工匠在第二輪，剛好一輪一個。
+    </aside>
+  </section>
+
+  <!-- 7（兩張垂直頁，用 Auto-Animate 讓第 4 格變形） -->
+  <section>
+    <section class="pg" data-auto-animate>
+      <div class="hd">
+        <div class="tag">07　回頭修改</div>
+        <div class="pno">7 / 7</div>
+      </div>
+
+      <div class="main">
+        <h1 class="t7">我改了第 <span class="mark">4</span> 格</h1>
+
+        <div class="board">
+          <div class="panel" data-id="c1">
+            <span class="pn">1</span>
+            <p class="pl">不知道要調幾度、多久</p>
+          </div>
+          <div class="panel" data-id="c2">
+            <span class="pn">2</span>
+            <p class="pl">AI 注意到她在苦惱</p>
+          </div>
+          <div class="panel" data-id="c3">
+            <span class="pn">3</span>
+            <p class="pl">AI 自己判斷時間和溫度</p>
+          </div>
+          <div class="panel" data-id="c4">
+            <span class="pn">4</span>
+            <p class="pl">拿到「最佳的食物」</p>
+            <p class="ps">AI 自己決定熟度</p>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <p class="k">原本</p>
+            <p class="v">第 4 格由 AI 決定單一熟度，烤出一般熟度。</p>
+          </div>
+          <div>
+            <p class="k">為什麼</p>
+            <p class="v">她對第 4 格打叉，<br>說「不喜歡，我喜歡吃焦焦的」。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ft"><span>回頭修改　上一版四格分鏡</span><span>W9 第 7 步</span></div>
+      <aside class="notes">
+        這一頁 25 秒。先停在上一版的四格分鏡，按一下，第 4 格直接變成新的一格，其他三格不動。
+        四格內容照材料/I3840 W9 研究員手冊（第三輪）.txt 第 4 步拍到的分鏡：不知道要調幾度多久、AI 注意到她在苦惱、AI 自己判斷時間和溫度、拿到最佳的食物。
+        「為什麼」的原話：同一份第 4 步問題五，她對第 4 格打叉說「不喜歡，我喜歡吃焦焦的」。
+        上台可以補一句：W9 手冊原本寫改第 3、4 格，我上台被問到時收成一句，只改第 4 格，把食物狀態交給使用者選。
+      </aside>
+    </section>
+
+    <section class="pg" data-auto-animate>
+      <div class="hd">
+        <div class="tag">07　回頭修改</div>
+        <div class="pno">7 / 7</div>
+      </div>
+
+      <div class="main">
+        <h1 class="t7">我改了第 <span class="mark">4</span> 格</h1>
+
+        <div class="board">
+          <div class="panel" data-id="c1">
+            <span class="pn">1</span>
+            <p class="pl">不知道要調幾度、多久</p>
+          </div>
+          <div class="panel" data-id="c2">
+            <span class="pn">2</span>
+            <p class="pl">AI 注意到她在苦惱</p>
+          </div>
+          <div class="panel" data-id="c3">
+            <span class="pn">3</span>
+            <p class="pl">AI 自己判斷時間和溫度</p>
+          </div>
+          <div class="panel mod" data-id="c4">
+            <span class="pn">4</span>
+            <p class="pl">自己選要烤多焦</p>
+            <p class="ps">焦度交回她手上</p>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <p class="k">改成</p>
+            <p class="v">第 4 格從 AI 自己決定熟度，<br>改成她自己選要烤多焦。</p>
+          </div>
+          <div class="next">
+            <p class="k">主管的下一步</p>
+            <p class="v">把第 4 格的食物狀態讓使用者選。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ft"><span>回頭修改　改過的第 4 格</span><span>上台兩題</span></div>
+      <aside class="notes">
+        第 4 格變完之後才講「改成」和「主管的下一步」。
+        「主管的下一步」出處：材料/上台被問的兩題.md 問題二，他的回答「把第 4 格的食物狀態讓使用者選。」
+        照實說：這句是現在回頭才這樣想，不是 11/24 上台當時講的。上台當時他沒有思考過這一題。
+      </aside>
+    </section>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+
+  // 點畫面就往前一段（預覽時鍵盤沒接到也能用）
+  document.querySelector('.reveal').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    Reveal.next();
+  });
+</script>
+</body>
+</html>
